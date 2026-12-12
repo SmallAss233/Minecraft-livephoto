@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "livephoto",
+	"version": "${version}",
+	"name": "Live Photo",
+	"description": "把手机相机里的「动态照片」搬进 Minecraft：按下快门，留住那一刻前后几秒钟。",
+	"authors": [
+		"Live Photo"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/livephoto/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.livephoto.LivePhotoMod"
+		],
+		"client": [
+			"com.livephoto.client.LivePhotoClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

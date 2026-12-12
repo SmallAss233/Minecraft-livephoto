@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"B": "#minecraft:buttons",
+		"G": "minecraft:glass",
+		"I": "minecraft:iron_ingot",
+		"R": "minecraft:redstone"
+	},
+	"pattern": [
+		"BGI",
+		"IRI",
+		"III"
+	],
+	"result": {
+		"id": "livephoto:camera"
+	}
+}
