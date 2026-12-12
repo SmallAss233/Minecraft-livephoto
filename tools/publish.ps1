@@ -15,6 +15,13 @@ param(
 	[string]$Message = ""
 )
 
+# ---- 提交身份（想换就改这里）----
+$AuthorName = "SmallAss233"
+$AuthorEmail = "91376979+SmallAss233@users.noreply.github.com"
+$CommitterName = "Live Photo"
+$CommitterEmail = "livephoto@localhost"
+$CoAuthor = "Co-authored-by: DeepSeek Harness <noreply@deepseek.com>"
+
 $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -49,6 +56,25 @@ if (-not $gitExe) {
 
 Write-Host ("git: " + $gitExe + "  (" + (& $gitExe --version) + ")")
 
+# ---- 环境适配：非交互终端里 GCM 需要可写的 TEMP 和全局配置 ----
+$tmpDir = Join-Path $projectRoot "build\git-tmp"
+New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
+$env:TEMP = $tmpDir
+$env:TMP = $tmpDir
+
+if (-not $env:GIT_CONFIG_GLOBAL) {
+	$globalCfg = Join-Path $projectRoot "build\gitconfig"
+	if (-not (Test-Path $globalCfg)) { New-Item -ItemType File -Path $globalCfg -Force | Out-Null }
+	$env:GIT_CONFIG_GLOBAL = $globalCfg
+}
+
+# 有些网络会拦证书吊销检查/证书链，这里沿用仓库里已配好的 openssl + CA 包
+$caBundle = Join-Path $projectRoot "..\_tools\ca-bundle.pem"
+if (Test-Path $caBundle) {
+	& $gitExe -C $projectRoot config http.sslBackend openssl | Out-Null
+	& $gitExe -C $projectRoot config http.sslcainfo (Resolve-Path $caBundle).Path | Out-Null
+}
+
 Push-Location $projectRoot
 
 try {
@@ -79,7 +105,17 @@ try {
 			$Message = "更新 " + (Get-Date -Format "yyyy-MM-dd HH:mm")
 		}
 
-		& $gitExe -c user.name="Live Photo" -c user.email="livephoto@users.noreply.github.com" commit -m $Message | Out-Null
+		# 共同作者只在正文里加一次
+		if ($Message -notmatch "Co-authored-by") {
+			$Message = $Message.TrimEnd() + "`n`n" + $CoAuthor
+		}
+
+		$env:GIT_AUTHOR_NAME = $AuthorName
+		$env:GIT_AUTHOR_EMAIL = $AuthorEmail
+		$env:GIT_COMMITTER_NAME = $CommitterName
+		$env:GIT_COMMITTER_EMAIL = $CommitterEmail
+
+		& $gitExe commit -m $Message | Out-Null
 		Write-Host ("已提交: " + $Message)
 	} else {
 		Write-Host "没有新的改动需要提交"
