@@ -165,10 +165,16 @@ public final class MotionPhotoExporter {
 		} catch (Exception e) {
 			LivePhotoMod.LOGGER.error("导出动态照片失败", e);
 		} finally {
+			// 顺手把普通 MP4 留下来：iPhone 不认 Motion Photo，
+			// 但任何设备都能直接播 MP4 —— 这是最稳的"给谁都能看"的产物
 			try {
-				Files.deleteIfExists(mp4);
-			} catch (IOException ignored) {
-				// 临时文件删不掉不影响结果
+				if (Files.isRegularFile(mp4)) {
+					Path video = photoDir.resolve("live.mp4");
+					Files.deleteIfExists(video);
+					Files.move(mp4, video, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+				}
+			} catch (IOException e) {
+				LivePhotoMod.LOGGER.warn("保留 live.mp4 失败（不影响 live.jpg）", e);
 			}
 		}
 	}

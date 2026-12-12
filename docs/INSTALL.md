@@ -233,7 +233,8 @@ ffmpeg：已找到（可导出动态照片）
 
 | 文件 | 说明 |
 |---|---|
-| `live.jpg` | **动态照片**，丢进手机相册能播（需要 ffmpeg） |
+| `live.jpg` | **动态照片**，丢进安卓相册能播（需要 ffmpeg） |
+| `live.mp4` | **普通视频**，iPhone / 电脑 / 任何播放器都能看（需要 ffmpeg） |
 | `still.png` | 全分辨率静帧 |
 | `frame_001.png`… | 帧序列（没有 ffmpeg 时才生成） |
 | `meta.json` | 这次拍照的参数记录 |

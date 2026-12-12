@@ -12,7 +12,8 @@
 
 ### 导出
 
-- `live.jpg` = JPEG 封面 + MP4 + XMP，手机相册可直接播放
+- `live.jpg` = JPEG 封面 + MP4 + XMP，安卓相册可直接播放
+- 同时保留 `live.mp4`：iPhone / 电脑 / 任何播放器都能直接看
 - **部署时自动配好 ffmpeg**：找现成的 → winget 安装 → 下载静态包，验证 libx264，并把路径写进各版本的 config
 - 玩家自己手动装 jar 时，没有 ffmpeg 会退化为静帧 + PNG 帧序列，并在游戏内给出可点击的安装提示
 - 设置界面显示 ffmpeg 状态（已找到 / 未找到，可点开说明）
